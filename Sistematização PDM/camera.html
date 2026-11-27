@@ -1,0 +1,96 @@
+l<!DOCTYPE html><html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium Tarefas - Nova Tarefa</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-content">
+        <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1 id="form-title">Nova Tarefa</h1>
+    </div>
+</header>
+
+<main class="main-content">
+    <form id="form-tarefa" class="card-form">
+        <input type="hidden" id="tarefa-id">
+
+        <div class="form-group">
+            <label for="titulo">Título da Tarefa *</label>
+            <input type="text" id="titulo" class="form-control" placeholder="Ex: Entregar relatório de PDM" required>
+        </div>
+
+        <div class="form-group">
+            <label for="categoria">Categoria *</label>
+            <select id="categoria" class="form-control" required>
+                <option value="">Selecione uma categoria...</option>
+                <option value="Academico">Acadêmico</option>
+                <option value="Trabalho">Trabalho</option>
+                <option value="Pessoal">Pessoal</option>
+                <option value="Urgente">Urgente</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" class="form-control" rows="3" placeholder="Detalhes adicionais sobre a tarefa..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Anexo / Imagem</label>
+            <div class="camera-preview-container">
+                <img id="image-preview" class="image-preview hidden" alt="Pré-visualização da imagem">
+                <div id="camera-placeholder" class="camera-placeholder">
+                    <i class="fa-solid fa-camera fa-2x"></i>
+                    <span>Nenhuma imagem selecionada</span>
+                </div>
+            </div>
+            <div class="camera-actions">
+                <label for="input-file" class="btn btn-secondary">
+                    <i class="fa-solid fa-paperclip"></i> Escolher Arquivo
+                </label>
+                <input type="file" id="input-file" accept="image/*" class="hidden">
+                
+                <button type="button" id="btn-camera" class="btn btn-secondary">
+                    <i class="fa-solid fa-camera"></i> Usar Câmera
+                </button>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-floppy-disk"></i> Salvar Tarefa
+            </button>
+        </div>
+    </form>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Tarefas</span>
+    </a>
+    <a href="filtros.html" class="nav-item">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Painel</span>
+    </a>
+    <a href="camera.html" class="nav-item active">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Nova</span>
+    </a>
+    <a href="sobre.html" class="nav-item">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Sobre</span>
+    </a>
+</nav>
+
+<script src="camera.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

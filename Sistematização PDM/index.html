@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium Tarefas - Início</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1><i class="fa-solid fa-check-double"></i> Elysium Tarefas</h1>
+            <span class="badge-academic">PDM</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="welcome-section">
+            <h2>Suas Tarefas</h2>
+            <p>Gerencie suas atividades com facilidade e eficiência.</p>
+        </section>
+
+        <section class="search-bar-container">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="input-search" placeholder="Buscar tarefa..." onkeyup="filtrarTarefasTexto()">
+            </div>
+        </section>
+
+        <section class="task-list-container" id="container-tarefas">
+            <!-- As tarefas serão carregadas dinamicamente via JS -->
+        </section>
+
+        <a href="camera.html" class="fab-btn" aria-label="Adicionar Tarefa">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Tarefas</span>
+        </a>
+        <a href="filtros.html" class="nav-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Painel</span>
+        </a>
+        <a href="camera.html" class="nav-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Nova</span>
+        </a>
+        <a href="sobre.html" class="nav-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="scripts.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

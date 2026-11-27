@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium Tarefas - Painel</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Painel & Filtros</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="dashboard-grid">
+            <div class="dash-card">
+                <i class="fa-solid fa-list-check dash-icon text-blue"></i>
+                <div class="dash-info">
+                    <span class="dash-value" id="total-tarefas">0</span>
+                    <span class="dash-label">Total de Tarefas</span>
+                </div>
+            </div>
+            <div class="dash-card">
+                <i class="fa-solid fa-circle-check dash-icon text-green"></i>
+                <div class="dash-info">
+                    <span class="dash-value" id="concluidas-tarefas">0</span>
+                    <span class="dash-label">Concluídas</span>
+                </div>
+            </div>
+            <div class="dash-card">
+                <i class="fa-solid fa-clock dash-icon text-amber"></i>
+                <div class="dash-info">
+                    <span class="dash-value" id="pendentes-tarefas">0</span>
+                    <span class="dash-label">Pendentes</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <h3>Filtrar por Categoria</h3>
+            <div class="chip-group" id="category-chips">
+                <button class="chip active" onclick="filtrarPorCategoria('todas')">Todas</button>
+                <button class="chip" onclick="filtrarPorCategoria('Academico')">Acadêmico</button>
+                <button class="chip" onclick="filtrarPorCategoria('Trabalho')">Trabalho</button>
+                <button class="chip" onclick="filtrarPorCategoria('Pessoal')">Pessoal</button>
+                <button class="chip" onclick="filtrarPorCategoria('Urgente')">Urgente</button>
+            </div>
+        </section>
+
+        <section class="task-list-container" id="filtered-tasks">
+            <!-- Lista filtrada carregada via JS -->
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Tarefas</span>
+        </a>
+        <a href="filtros.html" class="nav-item active">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Painel</span>
+        </a>
+        <a href="camera.html" class="nav-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Nova</span>
+        </a>
+        <a href="sobre.html" class="nav-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Sobre</span>
+        </a>
+    </nav>
+
+    <script src="scripts.js"></script>
+    <script src="menu.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarDashboard();
+            filtrarPorCategoria('todas');
+        });
+    </script>
+</body>
+</html>
